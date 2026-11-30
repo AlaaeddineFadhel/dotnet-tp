@@ -51,6 +51,7 @@ public class MovieController : Controller
     public async Task<IActionResult> Details(int id)
     {
         Movie? movie = await _db.Movies
+            .AsNoTracking()
             .Include(m => m.Genre)
             .FirstOrDefaultAsync(m => m.Id == id);
 

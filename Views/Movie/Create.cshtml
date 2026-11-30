@@ -6,15 +6,15 @@
 <form asp-action="Create" method="post">
 
     <div>
-        <label asp-for="Name"></label>
-        <input asp-for="Name" />
-        <span asp-validation-for="Name"></span>
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
     </div>
 
     <div>
             <label>Genre : </label>
 
-            <select asp-for="GenreId" asp-items="ViewBag.Genres">
+            <select asp-for="GenreId" asp-items="ViewBag.Genres" class="form-select">
                 <option value="">-- Select a genre --</option>
             </select>
     </div>

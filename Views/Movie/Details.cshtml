@@ -1,11 +1,34 @@
 @using NuGet.Protocol
 @model TP1.Models.Movie
+<div>
+    <table class="table">
+        <thread>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Genre</th>
 
-<h1>@Model.Id</h1>
-<h1>@Model.Name</h1>
-@if (Model.Genre != null)
-{
-    <h1>@Model.Genre.Name</h1>
-}
-<a href="/movies/edit/@Model.Id"><button>Edit</button></a>
-<a href="/movies/delete/@Model.Id"><button>Delete</button></a>
+            </tr>
+        </thread>
+        <tbody>
+        
+        <tr>
+            <td>@Model.Id</td>
+            <td>@Model.Name</td>
+            @if (Model.Genre != null)
+            {
+                <td>@Model.Genre.Name</td>
+            }
+            @if(Model.Genre == null)
+            {
+                <td>---</td>
+            }
+        </tr>
+        
+        </tbody>
+    </table>
+</div>
+<div class="container-fluid">
+<a href="/movies/edit/@Model.Id" class="btn btn-outline-primary">Edit</a>
+<a href="/movies/delete/@Model.Id" class="btn btn-outline-primary">Delete</a>
+</div>
