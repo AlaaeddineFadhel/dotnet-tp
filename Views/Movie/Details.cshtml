@@ -84,7 +84,7 @@
             <i class="bi bi-chat-square-text"></i> Customer Reviews
         </h3>
 
-        @if (ViewBag.Reviews != null && ((List<Review>)ViewBag.Reviews).Any())
+        @if (Model.review != null)
         {
             @foreach (Review review in Model.review)
             {

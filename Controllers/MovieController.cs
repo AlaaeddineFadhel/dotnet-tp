@@ -227,26 +227,29 @@ public class MovieController : Controller
 
     [AutoValidateAntiforgeryToken]
     [HttpPost("/movies/rate/{id:int}")]
-    public IActionResult Rate(int id, Review review)
+    public IActionResult Rate(int id,[Bind(nameof(Review.Rating), nameof(Review.Comment), nameof(Review.Spoiler))] Review review, string? TagsInput)
     {
+        review.MovieId = id;
+
+        // Tags is filled manually from TagsInput, so don't validate the bound value
+        ModelState.Remove(nameof(Review.Tags));
+
         if (!ModelState.IsValid)
         {
             TempData["Error"] = "Erreur d'ajout de Review";
-            return RedirectToAction(nameof(Rate),new { id });
-            
+            return View(review); // keeps the user's input and shows validation messages
         }
+
+        review.Tags = (TagsInput ?? "")
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .ToList();
+
         _reviewDB.Reviews.Add(review);
         _reviewDB.SaveChanges();
-        
-        
-
-
-
 
         TempData["Success"] = "Review Ajouté Avec succés !";
         return RedirectToAction(nameof(Details), new { id });
     }
-
 
 
 
