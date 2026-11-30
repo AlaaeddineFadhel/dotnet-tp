@@ -1,4 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+
 using TP1.Models;
 
 namespace TP1.Controllers;
@@ -6,14 +9,23 @@ namespace TP1.Controllers;
 public class CustomerController : Controller
 {
     private readonly RentalDBContext _context;
+
     public CustomerController(RentalDBContext context)
     {
         _context = context;
     }
 
     // GET
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
-        return View();
+        var customers = await _context.Customers
+            .AsNoTracking()
+            .Include(c => c.MembershipType)
+            .OrderBy(c => c.Name)
+            .ToListAsync();
+
+        return View(customers);
     }
+
+
 }

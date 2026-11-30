@@ -1,0 +1,36 @@
+@model IEnumerable<Customer>
+
+
+
+
+
+<table class="table">
+    <thread>
+        <tr>
+            <th>
+                Nom
+            </th>
+            <th>
+                Email
+            </th>
+            <th>
+                Type Abonnement
+            </th>
+            <th>
+                Remise
+            </th>
+        </tr>
+
+    </thread>
+    <tbody>
+    <tr>
+        @foreach (var customer in Model)
+        {
+            <td>@customer.Name</td>
+            <td>@customer.Email</td>
+            <td>@customer.MembershipType.Name</td>
+            <td>@customer.MembershipType.DiscountPercent %</td>
+        }
+    </tr>
+    </tbody>
+</table>
