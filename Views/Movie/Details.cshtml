@@ -1,0 +1,11 @@
+@using NuGet.Protocol
+@model TP1.Models.Movie
+
+<h1>@Model.Id</h1>
+<h1>@Model.Name</h1>
+@if (Model.Genre != null)
+{
+    <h1>@Model.Genre.Name</h1>
+}
+<a href="/movies/edit/@Model.Id"><button>Edit</button></a>
+<a href="/movies/delete/@Model.Id"><button>Delete</button></a>

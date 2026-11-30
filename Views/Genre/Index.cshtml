@@ -1,0 +1,26 @@
+@using TP1.Views.Genre
+@model IEnumerable<Genre>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>
+            Id
+        </th>
+        <th>
+            Name
+        </th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var genre in Model)
+    {
+        <tr>
+            <td>@genre.Id</td>
+            <td>@genre.Name</td>
+        </tr>
+    }</tbody>
+</table>
+<div>
+    <a href="/Genre/Create"><button>Create</button></a>
+</div>

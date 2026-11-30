@@ -1,0 +1,23 @@
+@model TP1.Models.Movie
+
+<h1>Create Movie</h1>
+
+<form asp-action="Edit" method="post">
+
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" value="@Model.Name" />
+        <span asp-validation-for="Name"></span>
+    </div>
+
+    <div>
+        <label>Genre : </label>
+
+        <select asp-for="GenreId" asp-items="ViewBag.Genres">
+            <option value="">-- Select a genre --</option>
+        </select>
+    </div>
+
+    <button type="submit">Edit</button>
+
+</form>

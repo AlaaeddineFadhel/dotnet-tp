@@ -1,0 +1,60 @@
+@using NuGet.Frameworks
+@model IEnumerable<TP1.Models.Movie>
+
+<h2>Movies List</h2>
+<div>
+    <table class ="table">
+        <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Genre</th>
+            <th>Details</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>
+                    @(item.Genre?.Name ?? "No Genre")
+                </td>
+                <td>
+                    <a href="/movies/@item.Id">Details</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+<div>
+    <a href = "/movies/create"><button>Create</button></a>
+</div>
+<div class="container-fluid">
+    <form asp-controller="Movies" asp-action="Index" method="get">
+
+        @if (ViewBag.Page > 0)
+        {
+            <a href="/movies?page=@(ViewBag.Page - 1)"
+               class="btn btn-primary">Previous</a>
+        }
+
+        @for (int i = 0; i < ViewBag.PageCount; i++)
+        {
+            <a href="/movies?page=@i"
+               class="btn @(ViewBag.Page == i ? "btn-dark" : "btn-primary")">
+                @(i + 1)
+            </a>
+        }
+
+        @if (ViewBag.Page < ViewBag.PageCount - 1)
+        {
+            <a href="/movies?page=@(ViewBag.Page + 1)"
+               class="btn btn-primary">Next</a>
+        }
+
+    </form>
+</div>
