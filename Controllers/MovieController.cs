@@ -14,11 +14,13 @@ public class MovieController : Controller
 {
     private readonly ApplicationDBContext _db;
     private readonly RentalDBContext _rentalDB;
+    private readonly ReviewDBContext _reviewDB;
 
-    public MovieController(ApplicationDBContext db , RentalDBContext rentalDB)
+    public MovieController(ApplicationDBContext db , RentalDBContext rentalDB,ReviewDBContext reviewDB)
     {
         _db = db;
         _rentalDB = rentalDB;
+        _reviewDB = reviewDB;
     }
 
 
@@ -59,8 +61,20 @@ public class MovieController : Controller
             .AsNoTracking()
             .Include(m => m.Genre)
             .FirstOrDefaultAsync(m => m.Id == id);
+        List<Review> movieReviews = await _reviewDB.Reviews
+            .Where(r => r.MovieId == id)
+            .ToListAsync();
+        MovieDetailsVM transmitted = new MovieDetailsVM
+        {
+            movie = movie,
+            review = movieReviews
+        };
+        double averageRating = movieReviews.Any()
+            ? movieReviews.Average(r => r.Rating)
+            : 0;
+        ViewData["AverageRating"] = averageRating;
 
-        return View(movie);
+        return View(transmitted);
     }
 
     [Route("/movies/create")]
@@ -191,6 +205,46 @@ public class MovieController : Controller
 
 
 
+    }
+
+
+
+    [HttpGet("/movies/rate/{id:int}")]
+    public IActionResult Rate(int id)
+    {
+        var movie = _db.Movies.FirstOrDefault(m => m.Id == id);
+
+        if (movie == null)
+            return NotFound();
+
+        var review = new Review
+        {
+            MovieId = movie.Id
+        };
+
+        return View(review);
+    }
+
+    [AutoValidateAntiforgeryToken]
+    [HttpPost("/movies/rate/{id:int}")]
+    public IActionResult Rate(int id, Review review)
+    {
+        if (!ModelState.IsValid)
+        {
+            TempData["Error"] = "Erreur d'ajout de Review";
+            return RedirectToAction(nameof(Rate),new { id });
+            
+        }
+        _reviewDB.Reviews.Add(review);
+        _reviewDB.SaveChanges();
+        
+        
+
+
+
+
+        TempData["Success"] = "Review Ajouté Avec succés !";
+        return RedirectToAction(nameof(Details), new { id });
     }
 
 
