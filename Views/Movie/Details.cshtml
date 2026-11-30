@@ -1,5 +1,33 @@
 @using NuGet.Protocol
 @model TP1.Models.Movie
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show
+                position-fixed top-0 end-0 m-3"
+         role="alert"
+         style="z-index: 9999;">
+
+        @TempData["Error"]
+
+        <button type="button" class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+    </div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show
+                position-fixed top-0 end-0 m-3"
+         role="alert"
+         style="z-index: 9999;">
+        
+        @TempData["Success"]
+
+        <button type="button" class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+    </div>
+}
 <div>
     <table class="table">
         <thread>
@@ -31,4 +59,17 @@
 <div class="container-fluid">
 <a href="/movies/edit/@Model.Id" class="btn btn-outline-primary">Edit</a>
 <a href="/movies/delete/@Model.Id" class="btn btn-outline-primary">Delete</a>
+@if (Model.IsAvailable)
+{
+    <form asp-controller="Movie"
+          asp-action="Rent"
+          asp-route-id="@Model.Id"
+          method="post">
+
+        <button type="submit" class="btn btn-primary">
+            Louer
+        </button>
+
+    </form>;
+}
 </div>

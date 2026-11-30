@@ -102,7 +102,7 @@ namespace TP1.Migrations.RentalDB
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("CustomerId")
+                    b.Property<int?>("CustomerId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("MovieId")
@@ -133,9 +133,7 @@ namespace TP1.Migrations.RentalDB
                 {
                     b.HasOne("TP1.Models.Customer", "Customer")
                         .WithMany("Rentals")
-                        .HasForeignKey("CustomerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("CustomerId");
 
                     b.Navigation("Customer");
                 });
