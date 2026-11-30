@@ -26,6 +26,37 @@ public class CustomerController : Controller
 
         return View(customers);
     }
+    public IActionResult Create()
+    {
+        LoadMemberships();
+        return View();
+    }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Create(Customer c)
+    {
+        if (!ModelState.IsValid)
+        {
+            LoadMemberships();
+            ViewBag.Errors = ModelState.Values
+                .SelectMany(v => v.Errors)
+                .Select(e => e.ErrorMessage)
+                .ToList();
+            return View(c);
+        }
+
+        _context.Customers.Add(c);
+        _context.SaveChanges();
+        return RedirectToAction(nameof(Index));
+    }
+
+    private void LoadMemberships()
+    {
+        ViewBag.Memberships = _context.MembershipTypes
+            .AsNoTracking()
+            .Select(m => new SelectListItem { Text = m.Name, Value = m.Id.ToString() })
+            .ToList();
+    }
 
 }

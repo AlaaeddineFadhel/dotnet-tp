@@ -1,36 +1,40 @@
+@using TP1.Views.Customer
 @model IEnumerable<Customer>
 
 
 
 
+<div class="container-fluid">
+    <table class="table">
+        <thread>
+            <tr>
+                <th>
+                    Nom
+                </th>
+                <th>
+                    Email
+                </th>
+                <th>
+                    Type Abonnement
+                </th>
+                <th>
+                    Remise
+                </th>
+            </tr>
 
-<table class="table">
-    <thread>
+        </thread>
+        <tbody>
         <tr>
-            <th>
-                Nom
-            </th>
-            <th>
-                Email
-            </th>
-            <th>
-                Type Abonnement
-            </th>
-            <th>
-                Remise
-            </th>
+            @foreach (var customer in Model)
+            {
+                <td>@customer.Name</td>
+                <td>@customer.Email</td>
+                <td>@customer.MembershipType.Name</td>
+                <td>@customer.MembershipType.DiscountPercent %</td>
+            }
         </tr>
-
-    </thread>
-    <tbody>
-    <tr>
-        @foreach (var customer in Model)
-        {
-            <td>@customer.Name</td>
-            <td>@customer.Email</td>
-            <td>@customer.MembershipType.Name</td>
-            <td>@customer.MembershipType.DiscountPercent %</td>
-        }
-    </tr>
-    </tbody>
-</table>
+        </tbody>
+    </table>
+</div>
+<div> @Html.ActionLink("Create a New Customer","Create","Customer",null,
+          new { @class = "btn btn-outline-primary" })</div>
