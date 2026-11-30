@@ -14,5 +14,5 @@ public class Review
 
     public List<string> Tags { get; set; } = new();
 
-    public bool? Spoiler { get; set; }
+    public bool Spoiler { get; set; } =false;
 }
