@@ -24,15 +24,17 @@
 
         </thread>
         <tbody>
-        <tr>
+        
             @foreach (var customer in Model)
             {
+                <tr>
                 <td>@customer.Name</td>
                 <td>@customer.Email</td>
                 <td>@customer.MembershipType.Name</td>
                 <td>@customer.MembershipType.DiscountPercent %</td>
+                </tr>
             }
-        </tr>
+        
         </tbody>
     </table>
 </div>

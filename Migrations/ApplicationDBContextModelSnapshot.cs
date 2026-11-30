@@ -45,6 +45,21 @@ namespace TP1.Migrations
                         {
                             Id = 3,
                             Name = "Drama"
+                        },
+                        new
+                        {
+                            Id = 500,
+                            Name = "Action"
+                        },
+                        new
+                        {
+                            Id = 501,
+                            Name = "Drame"
+                        },
+                        new
+                        {
+                            Id = 502,
+                            Name = "Science-fiction"
                         });
                 });
 
@@ -88,6 +103,27 @@ namespace TP1.Migrations
                             Id = 3,
                             IsAvailable = true,
                             Name = "Naruto"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            GenreId = 502,
+                            IsAvailable = true,
+                            Name = "Inception"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            GenreId = 500,
+                            IsAvailable = true,
+                            Name = "Gladiator"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            GenreId = 502,
+                            IsAvailable = true,
+                            Name = "Interstellar"
                         });
                 });
 

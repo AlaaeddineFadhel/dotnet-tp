@@ -15,9 +15,7 @@ namespace TP1.Migrations.RentalDB
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder
-                .HasDefaultSchema("rental")
-                .HasAnnotation("ProductVersion", "10.0.15");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
             modelBuilder.Entity("TP1.Models.Customer", b =>
                 {
@@ -40,7 +38,23 @@ namespace TP1.Migrations.RentalDB
 
                     b.HasIndex("MembershipTypeId");
 
-                    b.ToTable("Customers", "rental");
+                    b.ToTable("Customers");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Email = "amal@example.com",
+                            MembershipTypeId = 2,
+                            Name = "Amal Ben Salah"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Email = "youssef@example.com",
+                            MembershipTypeId = 1,
+                            Name = "Youssef Trabelsi"
+                        });
                 });
 
             modelBuilder.Entity("TP1.Models.MembershipType", b =>
@@ -59,7 +73,27 @@ namespace TP1.Migrations.RentalDB
 
                     b.HasKey("Id");
 
-                    b.ToTable("MembershipTypes", "rental");
+                    b.ToTable("MembershipTypes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            DiscountPercent = 0,
+                            Name = "Standard"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DiscountPercent = 10,
+                            Name = "Premium"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DiscountPercent = 20,
+                            Name = "Gold"
+                        });
                 });
 
             modelBuilder.Entity("TP1.Models.Rental", b =>
@@ -81,7 +115,7 @@ namespace TP1.Migrations.RentalDB
 
                     b.HasIndex("CustomerId");
 
-                    b.ToTable("Rentals", "rental");
+                    b.ToTable("Rentals");
                 });
 
             modelBuilder.Entity("TP1.Models.Customer", b =>
